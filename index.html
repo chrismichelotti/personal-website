@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Page title shown in browser tab -->
+  <title>Chris Michelotti</title>
+
+  <!-- Google Fonts: Playfair Display for the name, Inter for everything else -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+
+    /* ── RESET & BASE ─────────────────────────────────────────────
+       Zero out default browser spacing so we start from scratch    */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ── COLOR PALETTE ────────────────────────────────────────────
+       Define all colors once here — change them in one place       */
+    :root {
+      --navy:  #0B1F3A;
+      --gold:  #C9A84C;
+      --white: #FFFFFF;
+      --muted: rgba(255, 255, 255, 0.5);
+    }
+
+    /* ── LAYOUT ───────────────────────────────────────────────────
+       Full viewport height, centered both axes, navy background    */
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── CARD ─────────────────────────────────────────────────────
+       The centered content block — no border, just spacing         */
+    .card {
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* ── NAME ─────────────────────────────────────────────────────
+       Playfair Display gives it gravitas without being flashy      */
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.5rem); /* scales with screen size */
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 0.6rem;
+    }
+
+    /* ── GOLD RULE ────────────────────────────────────────────────
+       The signature accent — thin gold line centered under name    */
+    .rule {
+      width: 40px;
+      height: 2px;
+      background: var(--gold);
+      margin: 1.2rem auto;
+    }
+
+    /* ── TITLE ────────────────────────────────────────────────────
+       Profession/tagline in light weight, slightly muted           */
+    .title {
+      font-size: 0.8rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 3rem;
+    }
+
+    /* ── LINKS ────────────────────────────────────────────────────
+       Side by side, spaced apart, gold on hover                    */
+    .links {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+
+    .links a {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 3px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    /* Hover state — gold underline appears */
+    .links a:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ── FOOTER ───────────────────────────────────────────────────
+       Subtle copyright, pinned to the bottom of the viewport       */
+    footer {
+      position: fixed;
+      bottom: 1.5rem;
+      width: 100%;
+      text-align: center;
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.15);
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ── MAIN CARD ──────────────────────────────────────────────── -->
+  <div class="card">
+
+    <!-- Your name in large display type -->
+    <h1 class="name">Christopher Michelotti</h1>
+
+    <!-- Gold accent rule -->
+    <div class="rule"></div>
+
+    <!-- Your title or tagline — update this to match your headline -->
+    <p class="title">FP&amp;A Professional</p>
+
+    <!-- The two links — update href values with your real URLs -->
+    <div class="links">
+      <a href="https://www.linkedin.com/in/cmichelotti" target="_blank">LinkedIn ↗</a>
+      <a href="chris-michelotti-resume.pdf" target="_blank">Résumé ↓</a>
+    </div>
+
+  </div>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────────── -->
+  <footer>
+    &copy; 2026 Christopher Michelotti &middot; chrismichelotti.com
+  </footer>
+
+</body>
+</html>
