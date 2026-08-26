@@ -177,7 +177,7 @@
     <div class="links">
       <a href="https://www.linkedin.com/in/cmichelotti" target="_blank">LinkedIn ↗</a>
       <a href="chris-michelotti-curriculum-vitae.pdf" target="_blank">Curriculum Vitae ↓</a>
-      <a href="mailto:chris@chrismichelotti.com">Contact ✉</a>
+      <a href="#" id="contact-link" aria-label="Copy email address">Contact ✉</a>
     </div>
 
   </div>
@@ -186,6 +186,39 @@
   <footer>
     &copy; 2026 Christopher Michelotti &middot; chrismichelotti.com
   </footer>
+<!-- ── CONTACT COPY BEHAVIOR ───────────────────────────────────
+     Copies the website email address to the visitor's clipboard.
+     The link briefly changes to "Email copied" as confirmation. -->
+<script>
+  const contactLink = document.getElementById('contact-link');
+  const emailAddress = 'chris@chrismichelotti.com';
 
+  contactLink.addEventListener('click', async (event) => {
+    event.preventDefault();
+
+    try {
+      await navigator.clipboard.writeText(emailAddress);
+    } catch (error) {
+      // Fallback for browsers that do not support the Clipboard API.
+      const textArea = document.createElement('textarea');
+      textArea.value = emailAddress;
+      textArea.style.position = 'fixed';
+      textArea.style.opacity = '0';
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand('copy');
+      textArea.remove();
+    }
+
+    const originalText = contactLink.textContent;
+    contactLink.textContent = 'Email copied ✓';
+    contactLink.setAttribute('aria-label', 'Email address copied');
+
+    setTimeout(() => {
+      contactLink.textContent = originalText;
+      contactLink.setAttribute('aria-label', 'Copy email address');
+    }, 1800);
+  });
+</script>
 </body>
 </html>
